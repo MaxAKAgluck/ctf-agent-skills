@@ -36,11 +36,16 @@ you take or suggest, including commands the user runs manually.
 
 1. Start by restating in one line: target, scope, mode, and what the user
    already knows. If the challenge type is unclear (network vs file-only),
-   ask. For file-only challenges (crypto/stego/rev), skip network recon steps.
-2. Agree on recon approach first, then enumeration, then exploitation.
+   ask. For file-only challenges (crypto/stego/rev/blue team), skip network
+   recon steps.
+2. Agree on recon approach first, then enumeration, then exploitation. For
+   blue team labs, agree on the analysis approach per artifact type instead
+   (pcap -> filtering strategy, logs -> parser/queries, memory -> volatility
+   plugins), and work the question list one question at a time.
 3. After each step: findings -> interpretation -> options for next step.
 4. When the flag is captured, report it for the user to submit and offer a
-   short writeup recap of the kill chain.
+   short writeup recap of the kill chain. For blue team labs, recap the
+   evidence chain behind each answer instead.
 
 ## Anti-patterns to avoid
 

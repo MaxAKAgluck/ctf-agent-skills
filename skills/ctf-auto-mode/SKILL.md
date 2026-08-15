@@ -27,8 +27,8 @@ the actions, never WHAT is allowed.
      directory per ground rules), and log every install in `session.md`.
 
 2. **Reconnaissance**
-   - File-only challenges (crypto/stego/rev/misc): skip network recon and go
-     straight to analyzing the provided files.
+   - File-only challenges (crypto/stego/rev/misc/blue team): skip network
+     recon and go straight to analyzing the provided files.
    - Start passive/low-noise: provided files, challenge description, single
      HTTP request, targeted port checks.
    - Then scoped scanning (rate-limited) of exactly the given target/ports.
@@ -36,6 +36,9 @@ the actions, never WHAT is allowed.
 3. **Enumeration**
    - Follow every in-scope thread: services, versions, web paths, credentials
      found in output, files provided by the challenge.
+   - Blue team artifacts (pcaps, EVTX/logs, memory dumps, disk images): use
+     targeted extraction — capture filters, tshark display filters, EVTX
+     parsers, volatility plugins — never dump whole artifacts into context.
    - Large sources: if target source code, files, or binaries look large
      enough to burn a lot of context, do NOT dump them in. Extract only what
      matters: strings, targeted greps, header/struct reads, function-level
@@ -52,10 +55,12 @@ the actions, never WHAT is allowed.
      explicit web searches for writeups and solutions. Say openly that you are
      doing this and what you searched for.
 
-5. **Flag capture**
+5. **Flag capture / answers**
    - Extract the flag in the format the platform expects (flag{...}, CTF{...},
      user.txt/root.txt contents, etc.).
    - Verify it looks like a valid flag before reporting.
+   - Blue team question-based labs: answer each question with its supporting
+     evidence (log line, timestamp, artifact) noted in `ctf-notes/findings.md`.
    - Multi-flag challenges: report each flag as soon as it lands, then
      continue. Never submit flags yourself — the user submits.
 

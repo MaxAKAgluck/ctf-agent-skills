@@ -25,6 +25,18 @@ and the agent loads the ground rules plus the requested mode skill on demand.
 
 Both mode skills instruct the agent to load `ctf-ground-rules` first.
 
+## What is supported
+
+| Scenario | Formats | Modes |
+| --- | --- | --- |
+| CTF / offensive | Network targets (boxes, containers, web apps), local files (crypto, stego, rev, misc) | friendly, auto |
+| Blue team / DFIR | Local-file labs: pcaps, logs/EVTX, memory dumps, disk images, question-based challenges | friendly, auto |
+
+Not supported (yet): web-based blue team environments such as hosted SIEM
+dashboards (e.g. a live Splunk instance). A CLI agent cannot reliably operate
+a browser-based SIEM UI; API-backed labs could work in principle and may be
+added later.
+
 ## Install
 
 ```powershell
