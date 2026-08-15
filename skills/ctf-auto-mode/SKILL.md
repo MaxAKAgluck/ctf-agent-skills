@@ -16,12 +16,16 @@ the actions, never WHAT is allowed.
 ## Workflow
 
 1. **Session setup**
-   - Start by restating in one line: target, scope, mode. If anything is
-     unclear or missing, ask before acting.
-   - Create `./ctf-notes/` and start `session.md`: target, scope, timeline.
+   - Your VERY FIRST message to the user must be a one-line restatement of
+     target, scope, and mode (e.g. "Target: ./lab-files, blue team Q&A, auto
+     mode — starting."). Print it BEFORE reading any file or running any tool.
+     If anything is unclear or missing, ask instead of proceeding.
+   - Immediately after that message, before any exploration, create
+     `./ctf-notes/` and start `session.md`: target, scope, timeline.
    - Keep notes brief: this mode is meant to consume little context and
      deliver answers. A few lines per finding — no journaling, no raw output
-     dumps.
+     dumps. Prefix entries with a rough timestamp (e.g. `[14:02]`) so the
+     timeline can be reconstructed.
    - Inventory available tools; install missing ones from official sources
      only, reversibly (isolated env / dedicated folder in the working
      directory per ground rules), and log every install in `session.md`.
