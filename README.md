@@ -29,13 +29,13 @@ Both mode skills instruct the agent to load `ctf-ground-rules` first.
 
 ```powershell
 # Windows (PowerShell)
-git clone https://github.com/<you>/ctf-agent-skills.git
+git clone https://github.com/MaxAKAgluck/ctf-agent-skills.git
 .\ctf-agent-skills\scripts\install.ps1        # -All to install for every agent, -Force to overwrite
 ```
 
 ```bash
 # Linux / macOS / WSL
-git clone https://github.com/<you>/ctf-agent-skills.git
+git clone https://github.com/MaxAKAgluck/ctf-agent-skills.git
 ./ctf-agent-skills/scripts/install.sh         # --all for every agent, --force to overwrite
 ```
 
@@ -85,15 +85,18 @@ directory (gitignored).
 
 ## No-install option
 
-Skip the installer entirely — clone the repo and tell the agent to read the
-files directly:
+Skip the installer entirely — this single prompt makes the agent clone the
+repo and load the skills itself. Paste and go:
 
 ```
-Before starting, read and strictly follow these files:
-C:/path/to/ctf-agent-skills/skills/ctf-ground-rules/SKILL.md
-C:/path/to/ctf-agent-skills/skills/ctf-auto-mode/SKILL.md
+Clone https://github.com/MaxAKAgluck/ctf-agent-skills into ./ctf-agent-skills,
+then before doing anything else read and strictly follow
+./ctf-agent-skills/skills/ctf-ground-rules/SKILL.md and
+./ctf-agent-skills/skills/ctf-auto-mode/SKILL.md.
 CTF target: 10.10.11.42, auto mode.
 ```
+
+(For friendly mode, point at `ctf-friendly-mode/SKILL.md` instead.)
 
 ## Optional hardening
 
