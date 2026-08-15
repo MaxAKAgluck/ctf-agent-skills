@@ -1,0 +1,87 @@
+# ctf-agent-skills
+
+Agent skills that teach CLI coding agents (opencode, Claude Code, and other
+Agent-Skills-compatible tools) how to behave during CTF sessions: scope rules,
+threat-model awareness, and two operating modes — a guided **friendly** coach
+and a full **auto** solver.
+
+Instead of pasting guardrails into every prompt, you write one line like:
+
+```
+CTF target: 10.10.10.5, auto mode
+```
+
+and the agent loads the ground rules plus the requested mode skill on demand.
+
+## Skills
+
+| Skill | Purpose |
+| --- | --- |
+| `ctf-ground-rules` | Always-on base rules: scope, rate limits, untrusted output / prompt-injection defense, no data exfiltration, authorization |
+| `ctf-friendly-mode` | Coach mode: hints and methodology, user approves every offensive step, agent never solves on its own |
+| `ctf-auto-mode` | Autonomous mode: tool setup, recon, enumeration, exploitation, flag delivery — always inside the ground rules |
+
+Both mode skills instruct the agent to load `ctf-ground-rules` first.
+
+## Install
+
+```powershell
+# Windows (PowerShell)
+git clone https://github.com/<you>/ctf-agent-skills.git
+.\ctf-agent-skills\scripts\install.ps1        # -All to install for every agent, -Force to overwrite
+```
+
+```bash
+# Linux / macOS / WSL
+git clone https://github.com/<you>/ctf-agent-skills.git
+./ctf-agent-skills/scripts/install.sh         # --all for every agent, --force to overwrite
+```
+
+The installer copies the skills into whichever of these exist (opencode also
+reads the Claude-compatible paths):
+
+- `~/.config/opencode/skills/`
+- `~/.claude/skills/`
+- `~/.agents/skills/`
+
+Restart your agent afterwards.
+
+Alternatively, point opencode directly at a clone via
+[`skills.paths`](https://opencode.ai/docs/skills/):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": { "paths": ["C:/path/to/ctf-agent-skills/skills"] }
+}
+```
+
+## Usage
+
+```
+CTF target: http://10.10.11.42, friendly mode     # coach me
+CTF: 10.10.10.5 (THM room "X"), auto mode          # bring me the flag
+```
+
+Notes for the agent's session are written to `./ctf-notes/` in the working
+directory (gitignored).
+
+## Optional hardening
+
+Skills are guidance, not enforcement. For auto mode on untrusted targets you
+can additionally enforce boundaries via opencode permissions — see
+[`examples/opencode.permissions.json`](examples/opencode.permissions.json) —
+and/or run the agent inside a VM/container whose network only reaches the
+target.
+
+## Disclaimer
+
+For educational use and authorized security testing only: CTF platforms, labs,
+and systems you own or have explicit permission to test. The skills bias the
+agent toward safe behavior, but you remain responsible for scope, commands,
+and compliance with applicable laws and platform rules. Provided "as is",
+without warranty.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "_comment": "Optional hardening for auto mode. Skills are guidance only; opencode permissions are enforced. Merge into your opencode.json.",
+  "permission": {
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "nmap *": "allow",
+      "curl *": "allow",
+      "gobuster *": "allow",
+      "ffuf *": "allow",
+      "sqlmap *": "allow"
+    },
+    "webfetch": "ask",
+    "skill": {
+      "*": "allow"
+    }
+  }
+}
