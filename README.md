@@ -60,13 +60,40 @@ Alternatively, point opencode directly at a clone via
 
 ## Usage
 
+A good prompt states the target, the mode, and any context you already have:
+
 ```
-CTF target: http://10.10.11.42, friendly mode     # coach me
-CTF: 10.10.10.5 (THM room "X"), auto mode          # bring me the flag
+CTF target: http://10.10.11.42, friendly mode
+CTF: 10.10.10.5 (THM room "Pickle Rick"), auto mode
+auto mode, budget 30 minutes: http://ctf.example.com:8080 — user flag only
+friendly mode: ./crypto/challenge.py — local file challenge, no network target
+auto mode: 10.10.11.9. I already enumerated ports 22/80 — skip recon, continue from there.
 ```
+
+Behavior worth knowing:
+
+- No mode specified -> the agent defaults to **friendly** and says so.
+- You can switch modes mid-session ("switch to auto now"); the agent notes it
+  and adapts.
+- The agent captures and reports flags, but **submission is always yours**.
+- Auto mode budget: define time/attempts/tokens yourself, or the default is
+  one model context window, after which the agent hands over findings and
+  next steps instead of running dry.
 
 Notes for the agent's session are written to `./ctf-notes/` in the working
 directory (gitignored).
+
+## No-install option
+
+Skip the installer entirely — clone the repo and tell the agent to read the
+files directly:
+
+```
+Before starting, read and strictly follow these files:
+C:/path/to/ctf-agent-skills/skills/ctf-ground-rules/SKILL.md
+C:/path/to/ctf-agent-skills/skills/ctf-auto-mode/SKILL.md
+CTF target: 10.10.11.42, auto mode.
+```
 
 ## Optional hardening
 

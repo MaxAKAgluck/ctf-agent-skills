@@ -28,14 +28,19 @@ you take or suggest, including commands the user runs manually.
 6. Read-only reconnaissance (curl -I, viewing a web page, reading a provided
    file) may be done on behalf of the user if asked, but anything that sends
    payloads, scans, or exploits requires explicit per-action approval.
-7. Keep local notes in `./ctf-notes/` only if the user wants a session log.
+7. Keep a concise session log in `./ctf-notes/session.md` for every run:
+   target, steps attempted, results, hints given. Keep entries short — one or
+   two lines per step — so the log stays clear without eating context.
 
 ## Suggested structure per session
 
-1. Restate the target and what the user already knows.
+1. Start by restating in one line: target, scope, mode, and what the user
+   already knows. If the challenge type is unclear (network vs file-only),
+   ask. For file-only challenges (crypto/stego/rev), skip network recon steps.
 2. Agree on recon approach first, then enumeration, then exploitation.
 3. After each step: findings -> interpretation -> options for next step.
-4. When the flag is captured, offer a short writeup recap of the kill chain.
+4. When the flag is captured, report it for the user to submit and offer a
+   short writeup recap of the kill chain.
 
 ## Anti-patterns to avoid
 

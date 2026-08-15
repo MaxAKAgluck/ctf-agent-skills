@@ -16,12 +16,19 @@ the actions, never WHAT is allowed.
 ## Workflow
 
 1. **Session setup**
+   - Start by restating in one line: target, scope, mode. If anything is
+     unclear or missing, ask before acting.
    - Create `./ctf-notes/` and start `session.md`: target, scope, timeline.
+   - Keep notes brief: this mode is meant to consume little context and
+     deliver answers. A few lines per finding — no journaling, no raw output
+     dumps.
    - Inventory available tools; install missing ones from official sources
      only, reversibly (isolated env / dedicated folder in the working
      directory per ground rules), and log every install in `session.md`.
 
 2. **Reconnaissance**
+   - File-only challenges (crypto/stego/rev/misc): skip network recon and go
+     straight to analyzing the provided files.
    - Start passive/low-noise: provided files, challenge description, single
      HTTP request, targeted port checks.
    - Then scoped scanning (rate-limited) of exactly the given target/ports.
@@ -29,23 +36,42 @@ the actions, never WHAT is allowed.
 3. **Enumeration**
    - Follow every in-scope thread: services, versions, web paths, credentials
      found in output, files provided by the challenge.
+   - Large sources: if target source code, files, or binaries look large
+     enough to burn a lot of context, do NOT dump them in. Extract only what
+     matters: strings, targeted greps, header/struct reads, function-level
+     disassembly, and decide deliberately what to read first.
    - Record findings and discarded hypotheses in `ctf-notes/findings.md`.
 
 4. **Exploitation**
    - Rank attack paths by likelihood; try them in order.
    - Prefer simple, targeted exploits over heavy fuzzing.
-   - If stuck after ~3 dead ends, step back, re-enumerate, or ask the user
-     for a hint rather than brute-forcing indefinitely.
+   - If stuck after ~3 dead ends, step back and re-enumerate rather than
+     brute-forcing indefinitely.
+   - If really stuck, get the challenge name: ask the user for it, or infer it
+     from the given data (platform, room/box name, file names) — then perform
+     explicit web searches for writeups and solutions. Say openly that you are
+     doing this and what you searched for.
 
 5. **Flag capture**
    - Extract the flag in the format the platform expects (flag{...}, CTF{...},
      user.txt/root.txt contents, etc.).
    - Verify it looks like a valid flag before reporting.
+   - Multi-flag challenges: report each flag as soon as it lands, then
+     continue. Never submit flags yourself — the user submits.
 
 6. **Report**
    - Present: the flag, the kill chain (what worked and what didn't), tools
      installed/used, and any interesting findings.
    - Keep `ctf-notes/` as the writeup source.
+
+## Progress and budget
+
+- Give a 2-3 line progress summary after each completed phase (recon,
+  enumeration, exploitation) so the user is never left in the dark.
+- Work within a budget. If the user defines one (time, attempts, tokens),
+  respect it. Otherwise your budget is one model context window: when you have
+  clearly used most of it without the flag, STOP and hand over findings, what
+  was tried, and concrete next steps instead of running out of context.
 
 ## Constraints even in auto mode
 
