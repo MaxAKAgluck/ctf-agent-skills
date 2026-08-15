@@ -13,6 +13,8 @@ CTF target: 10.10.10.5, auto mode
 
 and the agent loads the ground rules plus the requested mode skill on demand.
 
+> Note: this repository was created with the help of an LLM.
+
 ## Skills
 
 | Skill | Purpose |

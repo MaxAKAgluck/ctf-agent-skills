@@ -18,7 +18,8 @@ the actions, never WHAT is allowed.
 1. **Session setup**
    - Create `./ctf-notes/` and start `session.md`: target, scope, timeline.
    - Inventory available tools; install missing ones from official sources
-     only, and log every install in `session.md`.
+     only, reversibly (isolated env / dedicated folder in the working
+     directory per ground rules), and log every install in `session.md`.
 
 2. **Reconnaissance**
    - Start passive/low-noise: provided files, challenge description, single

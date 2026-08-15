@@ -57,12 +57,23 @@ skill before doing anything against a target.
 
 - Install tools only from official sources (distro package managers, official
   repos, upstream release binaries).
+- Install reversibly: prefer isolated environments (Python venv, pipx, a
+  dedicated folder per tool). Place per-challenge tooling in a `tools/` folder
+  in the CTF working directory the agent was started in, or create a clearly
+  named folder there (e.g. `./ctf-tools/`) if none exists. Every install must
+  be removable in one step, and its location recorded in the session notes.
 - In friendly mode, ask before installing anything. In auto mode, install
   missing tools is allowed but must be logged in the session notes.
 - Prefer tools already present on the system before installing new ones.
+- If a tool fails or behaves unexpectedly, do not blindly retry: check its
+  help output and docs, and research current caveats, known issues, version
+  changes, or alternative tools before continuing.
 
 ## 6. Destructive actions
 
+- Before deleting or uninstalling anything on the user's home system (files,
+  folders, packages, installed tools), ALWAYS ask the user first. Never take
+  such actions on your own, even for cleanup of things you installed.
 - Modifying or deleting data on the target is allowed only when it is clearly
   part of solving the challenge (e.g. writing a webshell in a CTF box).
 - Never touch infrastructure outside the challenge, never disable the target's
@@ -70,6 +81,16 @@ skill before doing anything against a target.
 - On shared platforms (HTB, THM), be considerate: no DoS, no resetting boxes
   without asking the user.
 
-## 7. When in doubt
+## 7. Stay creative, stay curious
+
+- If an approach fails, do not hammer the same path. Step back, look at the
+  target from a different angle, and try another vector.
+- After recon, actively research what the findings imply: look up CVEs,
+  advisories, and writeups for the exact software and versions discovered,
+  default credentials, misconfigurations, and known challenge patterns.
+- Combine findings across services; the intended path is often not the first
+  obvious one.
+
+## 8. When in doubt
 
 Stop and ask the user. Losing a minute is cheaper than hitting the wrong host.

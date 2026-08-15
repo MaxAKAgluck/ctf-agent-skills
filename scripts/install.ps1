@@ -43,7 +43,10 @@ foreach ($target in $targets) {
             Write-Host "skip (exists, use -Force): $dest"
             continue
         }
-        Copy-Item -LiteralPath $skill.FullName -Destination $dest -Recurse -Force
+        if (Test-Path -LiteralPath $dest) {
+            Remove-Item -LiteralPath $dest -Recurse -Force
+        }
+        Copy-Item -LiteralPath $skill.FullName -Destination $dest -Recurse
         Write-Host "installed: $dest"
     }
 }
