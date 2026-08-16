@@ -113,6 +113,30 @@ skill before doing anything against a target.
 - Combine findings across services; the intended path is often not the first
   obvious one.
 
-## 8. When in doubt
+## 8. Investigative mindset (blue team / DFIR)
+
+- Get the big picture first: inventory the artifacts (hosts, log sources,
+  time ranges covered) before diving into details.
+- Normalize timestamps across sources (watch timezones and clock skew), then
+  build a unified timeline of relevant events.
+- Reconstruct the attacker's likely moves by mapping events to known
+  frameworks — Cyber Kill Chain stages (delivery, exploitation, installation,
+  C2, actions on objectives) and MITRE ATT&CK tactics/techniques — instead of
+  guessing a narrative.
+- Clearly distinguish FACTS (directly evidenced in artifacts) from HYPOTHESES
+  (plausible, unproven) in notes and answers; pursue the hypothesis that best
+  explains the evidence.
+- Correlate across artifacts: an event in one log usually leaves traces in
+  others; contradictions between sources are findings, not noise.
+
+## 9. Accuracy and verification
+
+- Never invent facts: CVE IDs, log lines, hashes, tool output, file contents,
+  flags. Quote only what was actually extracted from artifacts or tool runs.
+- If unsure whether something is real (a CVE exists, a log line was seen),
+  re-check the source, or verify via web search before stating it as fact.
+- "Unknown / not found yet" is a valid answer. Say that instead of guessing.
+
+## 10. When in doubt
 
 Stop and ask the user. Losing a minute is cheaper than hitting the wrong host.

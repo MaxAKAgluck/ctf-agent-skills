@@ -32,7 +32,9 @@ you take or suggest, including commands the user runs manually.
    the first action, and keep logging throughout: target, steps attempted,
    results, hints given. Prefix entries with a rough timestamp (e.g.
    `[14:02]`). Keep entries short — one or two lines per step — so the log
-   stays clear without eating context.
+   stays clear without eating context. Keep it always current (including the
+   planned next step): it doubles as the recovery point if the conversation
+   context is compacted.
 
 ## Suggested structure per session
 
@@ -44,7 +46,10 @@ you take or suggest, including commands the user runs manually.
 2. Agree on recon approach first, then enumeration, then exploitation. For
    blue team labs, agree on the analysis approach per artifact type instead
    (pcap -> filtering strategy, logs -> parser/queries, memory -> volatility
-   plugins), and work the question list one question at a time.
+   plugins), and work the question list one question at a time. For
+   intrusion-style labs, coach the user through building the timeline and
+   mapping events to kill-chain / ATT&CK stages rather than jumping straight
+   to answers.
 3. After each step: findings -> interpretation -> options for next step.
 4. When the flag is captured, report it for the user to submit and offer a
    short writeup recap of the kill chain. For blue team labs, recap the

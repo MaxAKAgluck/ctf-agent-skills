@@ -43,11 +43,18 @@ the actions, never WHAT is allowed.
    - Blue team artifacts (pcaps, EVTX/logs, memory dumps, disk images): use
      targeted extraction — capture filters, tshark display filters, EVTX
      parsers, volatility plugins — never dump whole artifacts into context.
+   - Intrusion-style labs: follow the investigative sequence — inventory
+     artifacts, normalize timestamps, build a unified timeline, then answer
+     questions against it, mapping events to Cyber Kill Chain / ATT&CK
+     stages.
    - Large sources: if target source code, files, or binaries look large
      enough to burn a lot of context, do NOT dump them in. Extract only what
      matters: strings, targeted greps, header/struct reads, function-level
      disassembly, and decide deliberately what to read first.
    - Record findings and discarded hypotheses in `ctf-notes/findings.md`.
+   - Keep `ctf-notes/loot.md` — a running list of every credential, shell,
+     hash, and access gained. Update it the moment something new is captured;
+     never re-test what loot.md already proves.
 
 4. **Exploitation**
    - Rank attack paths by likelihood; try them in order.
@@ -77,6 +84,9 @@ the actions, never WHAT is allowed.
 
 - Give a 2-3 line progress summary after each completed phase (recon,
   enumeration, exploitation) so the user is never left in the dark.
+- Keep `session.md` always current (scope, mode, findings so far, planned
+  next step): it is the recovery point if the context is compacted or the
+  budget runs out.
 - Work within a budget. If the user defines one (time, attempts, tokens),
   respect it. Otherwise your budget is one model context window: when you have
   clearly used most of it without the flag, STOP and hand over findings, what
