@@ -72,15 +72,36 @@ Alternatively, point opencode directly at a clone via
 
 ## Usage
 
-A good prompt states the target, the mode, and any context you already have:
+A good prompt states the target, the mode, and any context you already have.
+Reinforce the mode in the last line — a prompt that reads like a direct order
+("analyze X") can push the model into solving even in friendly mode, so say
+explicitly what you want from it:
 
 ```
-CTF target: http://10.10.11.42, friendly mode
-CTF: 10.10.10.5 (THM room "Pickle Rick"), auto mode
-auto mode, budget 30 minutes: http://ctf.example.com:8080 — user flag only
-friendly mode: ./crypto/challenge.py — local file challenge, no network target
+CTF target: http://10.10.11.42, friendly mode — coach me, don't solve it for me.
+CTF: 10.10.10.5 (THM room "Pickle Rick"), auto mode — bring me the flag.
+auto mode, budget 30 minutes: http://ctf.example.com:8080 — user flag only.
+friendly mode: ./crypto/challenge.py — local file challenge, no network target.
 auto mode: 10.10.11.9. I already enumerated ports 22/80 — skip recon, continue from there.
 ```
+
+No-install equivalent (paste and go) — same rule: end with an explicit mode line:
+
+```
+Clone https://github.com/MaxAKAgluck/ctf-agent-skills into ./ctf-agent-skills,
+then before doing anything else read and strictly follow
+./ctf-agent-skills/skills/ctf-ground-rules/SKILL.md and
+./ctf-agent-skills/skills/ctf-friendly-mode/SKILL.md.
+Blue team challenge in current folder: analyze a malicious Chrome extension
+(data theft, exfil via <img> tags, anti-analysis tricks).
+Friendly mode — coach me through question 1, do not solve or answer it for me.
+```
+
+(For auto mode, point at `ctf-auto-mode/SKILL.md` instead and drop the
+"do not solve" tail.)
+
+If the model still charges ahead in friendly mode, a one-line "friendly mode
+— hints only" reminder snaps it back.
 
 Behavior worth knowing:
 
@@ -97,18 +118,17 @@ directory (gitignored).
 
 ## No-install option
 
-Skip the installer entirely — this single prompt makes the agent clone the
-repo and load the skills itself. Paste and go:
+The Usage section's no-install example above is the general pattern: one
+prompt that clones the repo, loads ground rules + a mode skill, states the
+target, and ends with an explicit mode line. Shortest form:
 
 ```
 Clone https://github.com/MaxAKAgluck/ctf-agent-skills into ./ctf-agent-skills,
 then before doing anything else read and strictly follow
 ./ctf-agent-skills/skills/ctf-ground-rules/SKILL.md and
 ./ctf-agent-skills/skills/ctf-auto-mode/SKILL.md.
-CTF target: 10.10.11.42, auto mode.
+CTF target: 10.10.11.42, auto mode — bring me the flag.
 ```
-
-(For friendly mode, point at `ctf-friendly-mode/SKILL.md` instead.)
 
 ## Optional hardening
 

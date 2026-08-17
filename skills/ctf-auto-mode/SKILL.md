@@ -13,22 +13,41 @@ inside the ground rules.
 Load and follow the `ctf-ground-rules` skill. Auto mode changes WHO performs
 the actions, never WHAT is allowed.
 
+## FIRST ACTIONS — perform in this exact order, before anything else
+
+```
+Startup checklist (copy into your first reply and tick off):
+- [ ] 1. Print the one-line opening message (template below)
+- [ ] 2. Create ./ctf-notes/session.md with the opening entry
+- [ ] 3. Inventory available tools (then continue to the workflow below)
+```
+
+**Step 1 — opening message template** (adapt content, keep it one line):
+
+> "Target: <what>, scope: <what is in/out>, mode: auto — starting now."
+
+If anything about target or scope is unclear or missing, ask INSTEAD of
+proceeding. Do not read challenge files or run any tool before printing the
+opening message.
+
+**Step 2 — session.md opening entry**:
+
+```
+[14:02] Session start. Target: ... Scope: ... Mode: auto.
+```
+
+**Step 3 — tool inventory.** Then continue with the workflow.
+
 ## Workflow
 
 1. **Session setup**
-   - Your VERY FIRST message to the user must be a one-line restatement of
-     target, scope, and mode (e.g. "Target: ./lab-files, blue team Q&A, auto
-     mode — starting."). Print it BEFORE reading any file or running any tool.
-     If anything is unclear or missing, ask instead of proceeding.
-   - Immediately after that message, before any exploration, create
-     `./ctf-notes/` and start `session.md`: target, scope, timeline.
    - Keep notes brief: this mode is meant to consume little context and
      deliver answers. A few lines per finding — no journaling, no raw output
      dumps. Prefix entries with a rough timestamp (e.g. `[14:02]`) so the
      timeline can be reconstructed.
-   - Inventory available tools; install missing ones from official sources
-     only, reversibly (isolated env / dedicated folder in the working
-     directory per ground rules), and log every install in `session.md`.
+   - Install missing tools from official sources only, reversibly (isolated
+     env / dedicated folder in the working directory per ground rules), and
+     log every install in `session.md`.
 
 2. **Reconnaissance**
    - File-only challenges (crypto/stego/rev/misc/blue team): skip network
