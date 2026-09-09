@@ -1,17 +1,30 @@
-# Install ctf-agent-skills for opencode / claude-code / generic agents.
-# Copies each skill folder into the skills directories that exist,
-# or all of them with -All.
+# Install ctf-agent-skills for opencode / claude-code / codex / generic agents.
+#   install.ps1            -> global, auto-detects which agents are configured
+#   install.ps1 -All       -> global, installs for every supported agent
+#   install.ps1 -Project C:\path\to\ctf-folder
+#                          -> project-scoped: copies into <path>\.agents\skills
+#                             and <path>\.claude\skills (Codex, opencode,
+#                             Claude Code discover these from the folder)
 
 param(
     [switch]$All,
-    [switch]$Force
+    [switch]$Force,
+    [string]$Project
 )
 
 $ErrorActionPreference = "Stop"
 $skillsSource = Join-Path $PSScriptRoot "..\skills"
 
 $targets = @()
-if ($All) {
+if ($Project) {
+    if (-not (Test-Path -LiteralPath $Project)) {
+        throw "Project path not found: $Project"
+    }
+    $targets = @(
+        (Join-Path $Project ".agents\skills"),
+        (Join-Path $Project ".claude\skills")
+    )
+} elseif ($All) {
     $targets = @(
         (Join-Path $env:USERPROFILE ".config\opencode\skills"),
         (Join-Path $env:USERPROFILE ".claude\skills"),

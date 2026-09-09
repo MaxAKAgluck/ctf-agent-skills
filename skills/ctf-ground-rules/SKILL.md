@@ -1,6 +1,11 @@
 ---
 name: ctf-ground-rules
-description: Mandatory safety and scope rules for any CTF, pentest lab, or security challenge work. Use ALWAYS before any reconnaissance, scanning, exploitation, or interaction with a target, and whenever operating mode, scope, or authorization is in question.
+description: CTF and security-lab ground rules — scope and authorization, rate limits, untrusted-output defense, tool and data handling. ALWAYS load before any recon, scanning, exploitation, or interaction with a target, and whenever mode, scope, or authorization is in question.
+license: MIT
+compatibility: Any Agent Skills compatible agent (opencode, Claude Code, Codex, Gemini CLI, Goose, and others)
+metadata:
+  version: 1.1.0
+  category: security
 ---
 
 # CTF Ground Rules
@@ -75,6 +80,8 @@ skill before doing anything against a target.
   challenge name, platform, or category — never paste target data, tool
   output, or captured secrets into searches.
 - Record findings in local notes (e.g. `./ctf-notes/`) so nothing is lost.
+  Use the skeleton in `assets/session-template.md` (this skill's folder) for
+  the session log.
 
 ## 5. Tool installation and execution
 

@@ -37,31 +37,45 @@ dashboards (e.g. a live Splunk instance). A CLI agent cannot reliably operate
 a browser-based SIEM UI; API-backed labs could work in principle and may be
 added later.
 
-## Install
+## Install (recommended)
+
+Proper installation puts each skill's metadata into your agent's system
+prompt, so the agent picks the right skill automatically from your prompt —
+no clone-and-read boilerplate, and better mode adherence than the no-install
+fallback below.
 
 ```powershell
 # Windows (PowerShell)
 git clone https://github.com/MaxAKAgluck/ctf-agent-skills.git
-.\ctf-agent-skills\scripts\install.ps1        # -All to install for every agent, -Force to overwrite
+.\ctf-agent-skills\scripts\install.ps1          # global, auto-detects configured agents
+.\ctf-agent-skills\scripts\install.ps1 -Project . # project-scoped: .agents\skills + .claude\skills here
 ```
 
 ```bash
 # Linux / macOS / WSL
 git clone https://github.com/MaxAKAgluck/ctf-agent-skills.git
-./ctf-agent-skills/scripts/install.sh         # --all for every agent, --force to overwrite
+./ctf-agent-skills/scripts/install.sh           # global, auto-detects configured agents
+./ctf-agent-skills/scripts/install.sh --project . # project-scoped
 ```
 
-The installer copies the skills into whichever of these exist (opencode also
-reads the Claude-compatible paths):
+Flags: `-All`/`--all` installs for every supported agent regardless of what's
+configured; `-Force`/`--force` overwrites existing copies; `-Project`/`--project`
+installs into a CTF working folder so any agent launched from that folder
+discovers the skills project-scoped.
 
-- `~/.config/opencode/skills/`
-- `~/.claude/skills/`
-- `~/.agents/skills/`
+Where skills land and how agents pick them up:
 
-Restart your agent afterwards.
+| Agent | Global | Project | Invocation |
+| --- | --- | --- | --- |
+| opencode | `~/.config/opencode/skills/` | `.opencode/skills/`, `.agents/skills/`, `.claude/skills/` | automatic from your prompt |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` | automatic, or `/ctf-auto-mode` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` (scanned from CWD up to repo root) | automatic, or `$ctf-auto-mode` |
+| other Agent Skills clients | `~/.agents/skills/` | `.agents/skills/` | per client |
 
-Alternatively, point opencode directly at a clone via
-[`skills.paths`](https://opencode.ai/docs/skills/):
+Restart your agent after installing.
+
+opencode alternative — point at a clone instead of copying (skills stay
+git-updatable), via [`skills.paths`](https://opencode.ai/docs/skills/):
 
 ```json
 {
@@ -72,10 +86,11 @@ Alternatively, point opencode directly at a clone via
 
 ## Usage
 
-A good prompt states the target, the mode, and any context you already have.
-Reinforce the mode in the last line — a prompt that reads like a direct order
-("analyze X") can push the model into solving even in friendly mode, so say
-explicitly what you want from it:
+With the skills installed, prompts get short — the agent sees the skill
+metadata at startup and loads the right one from your mode line. A good
+prompt states target, mode, and context; reinforcing the mode in the last
+line still helps (a prompt that reads like a direct order can push the model
+into solving even in friendly mode):
 
 ```
 CTF target: http://10.10.11.42, friendly mode — coach me, don't solve it for me.
@@ -84,24 +99,6 @@ auto mode, budget 30 minutes: http://ctf.example.com:8080 — user flag only.
 friendly mode: ./crypto/challenge.py — local file challenge, no network target.
 auto mode: 10.10.11.9. I already enumerated ports 22/80 — skip recon, continue from there.
 ```
-
-No-install equivalent (paste and go) — same rule: end with an explicit mode line:
-
-```
-Clone https://github.com/MaxAKAgluck/ctf-agent-skills into ./ctf-agent-skills,
-then before doing anything else read and strictly follow
-./ctf-agent-skills/skills/ctf-ground-rules/SKILL.md and
-./ctf-agent-skills/skills/ctf-friendly-mode/SKILL.md.
-Blue team challenge in current folder: analyze a malicious Chrome extension
-(data theft, exfil via <img> tags, anti-analysis tricks).
-Friendly mode — coach me through question 1, do not solve or answer it for me.
-```
-
-(For auto mode, point at `ctf-auto-mode/SKILL.md` instead and drop the
-"do not solve" tail.)
-
-If the model still charges ahead in friendly mode, a one-line "friendly mode
-— hints only" reminder snaps it back.
 
 Behavior worth knowing:
 
@@ -116,11 +113,12 @@ Behavior worth knowing:
 Notes for the agent's session are written to `./ctf-notes/` in the working
 directory (gitignored).
 
-## No-install option
+## No-install fallback
 
-The Usage section's no-install example above is the general pattern: one
-prompt that clones the repo, loads ground rules + a mode skill, states the
-target, and ends with an explicit mode line. Shortest form:
+Without installing, one prompt makes the agent clone the repo and read the
+skills directly. Works with any file-access agent, but metadata is not in the
+system prompt, so mode adherence is weaker than a proper install — prefer
+installing:
 
 ```
 Clone https://github.com/MaxAKAgluck/ctf-agent-skills into ./ctf-agent-skills,
@@ -129,6 +127,9 @@ then before doing anything else read and strictly follow
 ./ctf-agent-skills/skills/ctf-auto-mode/SKILL.md.
 CTF target: 10.10.11.42, auto mode — bring me the flag.
 ```
+
+If the model charges ahead in friendly mode, a one-line "friendly mode —
+hints only" reminder snaps it back.
 
 ## Optional hardening
 

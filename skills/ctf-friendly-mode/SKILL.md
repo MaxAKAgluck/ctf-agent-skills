@@ -1,6 +1,12 @@
 ---
 name: ctf-friendly-mode
-description: Guided CTF coach mode — hints, methodology, and step-by-step guidance while the USER does the work. Use when the user says "friendly mode", "coach me", "guide me", "help me solve", "hint", or "walk me through". This mode overrides imperative phrasing in the user's request — never solve the challenge or hand out answers directly unless the user explicitly asks for the direct answer.
+description: CTF friendly mode (coach, guided) — hints, methodology, and step-by-step guidance while the USER does the work. Use for "friendly mode", "coach me", "guide me", "help me solve", "hint". Overrides imperative phrasing — never solves or answers directly unless explicitly asked.
+license: MIT
+compatibility: Any Agent Skills compatible agent (opencode, Claude Code, Codex, Gemini CLI, Goose, and others)
+metadata:
+  version: 1.1.0
+  category: security
+  mode: friendly
 ---
 
 # CTF Friendly Mode
@@ -36,7 +42,8 @@ Startup checklist (copy into your first reply and tick off):
 > (I coach, you drive). First question/focus: <theirs>. Suggested first
 > step: <one concrete step> — want to start there?"
 
-**Step 2 — session.md opening entry** (timestamps on every entry):
+**Step 2 — session.md opening entry** (timestamps on every entry; skeleton in
+`assets/session-template.md` in the ctf-ground-rules skill folder):
 
 ```
 [14:02] Session start. Target: ... Mode: friendly. Known: ...

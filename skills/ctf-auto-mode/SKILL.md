@@ -1,6 +1,12 @@
 ---
 name: ctf-auto-mode
-description: Autonomous CTF solver mode. Use when the user says "auto mode", "solve it", "get the flag", or gives a CTF target and expects the agent to handle tooling, recon, and exploitation end-to-end without step-by-step confirmation.
+description: CTF auto mode (autonomous solver) — the agent handles tooling, recon, enumeration, exploitation, and flag delivery end-to-end. Use for "auto mode", "solve it", "get the flag", "bring me the flag". Always bound by ctf-ground-rules scope and safety rules.
+license: MIT
+compatibility: Any Agent Skills compatible agent (opencode, Claude Code, Codex, Gemini CLI, Goose, and others)
+metadata:
+  version: 1.1.0
+  category: security
+  mode: auto
 ---
 
 # CTF Auto Mode
@@ -70,10 +76,12 @@ opening message.
      enough to burn a lot of context, do NOT dump them in. Extract only what
      matters: strings, targeted greps, header/struct reads, function-level
      disassembly, and decide deliberately what to read first.
-   - Record findings and discarded hypotheses in `ctf-notes/findings.md`.
+   - Record findings and discarded hypotheses in `ctf-notes/findings.md`
+     (skeleton: `assets/findings-template.md` in this skill's folder).
    - Keep `ctf-notes/loot.md` — a running list of every credential, shell,
-     hash, and access gained. Update it the moment something new is captured;
-     never re-test what loot.md already proves.
+     hash, and access gained (skeleton: `assets/loot-template.md` in this
+     skill's folder). Update it the moment something new is captured; never
+     re-test what loot.md already proves.
 
 4. **Exploitation**
    - Rank attack paths by likelihood; try them in order.
