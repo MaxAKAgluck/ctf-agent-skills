@@ -5,11 +5,13 @@
 #                          -> project-scoped: copies into <path>\.agents\skills
 #                             and <path>\.claude\skills (Codex, opencode,
 #                             Claude Code discover these from the folder)
+#   -Uninstall removes the skills again (same targeting: -All / -Project apply)
 
 param(
     [switch]$All,
     [switch]$Force,
-    [string]$Project
+    [string]$Project,
+    [switch]$Uninstall
 )
 
 $ErrorActionPreference = "Stop"
@@ -47,6 +49,31 @@ if ($Project) {
 }
 
 foreach ($target in $targets) {
+    if ($Uninstall) {
+        if (-not (Test-Path -LiteralPath $target)) {
+            Write-Host "not found (skip): $target"
+            continue
+        }
+        foreach ($skill in Get-ChildItem -LiteralPath $skillsSource -Directory) {
+            $dest = Join-Path $target $skill.Name
+            if (Test-Path -LiteralPath $dest) {
+                Remove-Item -LiteralPath $dest -Recurse -Force
+                Write-Host "removed: $dest"
+            }
+        }
+        if (-not (Get-ChildItem -LiteralPath $target -ErrorAction SilentlyContinue)) {
+            Remove-Item -LiteralPath $target -Force
+            Write-Host "removed empty dir: $target"
+            if ($Project) {
+                $parent = Split-Path $target -Parent
+                if (-not (Get-ChildItem -LiteralPath $parent -ErrorAction SilentlyContinue)) {
+                    Remove-Item -LiteralPath $parent -Force
+                    Write-Host "removed empty dir: $parent"
+                }
+            }
+        }
+        continue
+    }
     if (-not (Test-Path -LiteralPath $target)) {
         New-Item -ItemType Directory -Path $target -Force | Out-Null
     }
@@ -64,4 +91,4 @@ foreach ($target in $targets) {
     }
 }
 
-Write-Host "Done. Restart your agent to pick up new skills."
+if ($Uninstall) { Write-Host "Done." } else { Write-Host "Done. Restart your agent to pick up new skills." }

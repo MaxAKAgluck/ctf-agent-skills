@@ -1,5 +1,7 @@
 # ctf-agent-skills
 
+![ctf-agent-skills banner](assets/repo_img.png)
+
 Agent skills that teach CLI coding agents (opencode, Claude Code, and other
 Agent-Skills-compatible tools) how to behave during CTF sessions: scope rules,
 threat-model awareness, and two operating modes — a guided **friendly** coach
@@ -61,7 +63,9 @@ git clone https://github.com/MaxAKAgluck/ctf-agent-skills.git
 Flags: `-All`/`--all` installs for every supported agent regardless of what's
 configured; `-Force`/`--force` overwrites existing copies; `-Project`/`--project`
 installs into a CTF working folder so any agent launched from that folder
-discovers the skills project-scoped.
+discovers the skills project-scoped; `-Uninstall`/`--uninstall` removes the
+skills again (combine with `-All`/`-Project` to match how they were installed —
+empty skill folders are pruned).
 
 Where skills land and how agents pick them up:
 

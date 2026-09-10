@@ -5,17 +5,20 @@
 #   install.sh --project /path/to/dir -> project-scoped: copies into
 #                                        <dir>/.agents/skills and
 #                                        <dir>/.claude/skills
+#   --uninstall removes the skills again (same targeting applies)
 #   --force overwrites existing installs.
 set -euo pipefail
 
 SKILLS_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../skills" && pwd)"
 ALL=0
 FORCE=0
+UNINSTALL=0
 PROJECT=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --all) ALL=1; shift ;;
         --force) FORCE=1; shift ;;
+        --uninstall) UNINSTALL=1; shift ;;
         --project)
             [ $# -ge 2 ] || { echo "--project requires a path"; exit 1; }
             PROJECT="$2"; shift 2 ;;
@@ -40,6 +43,32 @@ else
 fi
 
 for target in "${targets[@]}"; do
+    if [ "$UNINSTALL" = 1 ]; then
+        if [ ! -d "$target" ]; then
+            echo "not found (skip): $target"
+            continue
+        fi
+        for skill in "$SKILLS_SRC"/*/; do
+            name="$(basename "$skill")"
+            dest="$target/$name"
+            if [ -e "$dest" ]; then
+                rm -rf "$dest"
+                echo "removed: $dest"
+            fi
+        done
+        if [ -z "$(ls -A "$target" 2>/dev/null)" ]; then
+            rmdir "$target"
+            echo "removed empty dir: $target"
+            if [ -n "$PROJECT" ]; then
+                parent="$(dirname "$target")"
+                if [ -z "$(ls -A "$parent" 2>/dev/null)" ]; then
+                    rmdir "$parent"
+                    echo "removed empty dir: $parent"
+                fi
+            fi
+        fi
+        continue
+    fi
     mkdir -p "$target"
     for skill in "$SKILLS_SRC"/*/; do
         name="$(basename "$skill")"
@@ -54,4 +83,4 @@ for target in "${targets[@]}"; do
     done
 done
 
-echo "Done. Restart your agent to pick up new skills."
+if [ "$UNINSTALL" = 1 ]; then echo "Done."; else echo "Done. Restart your agent to pick up new skills."; fi

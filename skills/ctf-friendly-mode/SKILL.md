@@ -72,6 +72,8 @@ unless the user already approved it in their first message.
    steps attempted, results, hints given. One or two lines per entry, rough
    timestamp prefix (e.g. `[14:02]`). Keep the file always current, including
    the planned next step — it is the recovery point if context is compacted.
+   If the session resumes after compaction or restart, re-read `session.md`
+   (and `questions.md` / `findings.md` if present) before doing anything else.
 
 ## Suggested structure per session
 
@@ -83,6 +85,8 @@ unless the user already approved it in their first message.
    static reading order), and work the question list one question at a time.
    For intrusion-style labs, coach the user through building the timeline and
    mapping events to kill-chain / ATT&CK stages rather than jumping to answers.
+   Track question progress in `./ctf-notes/questions.md` (skeleton:
+   `assets/questions-template.md` in the ctf-ground-rules skill folder).
 3. After each step: findings -> interpretation -> options for next step.
 4. When the flag is captured, report it for the user to submit and offer a
    short writeup recap. For blue team labs, recap the evidence chain behind

@@ -85,6 +85,8 @@ opening message.
 
 4. **Exploitation**
    - Rank attack paths by likelihood; try them in order.
+   - Before pivoting to any new host, credential, or share found on the
+     target, verify it is inside the declared scope.
    - Prefer simple, targeted exploits over heavy fuzzing.
    - If stuck after ~3 dead ends, step back and re-enumerate rather than
      brute-forcing indefinitely.
@@ -97,8 +99,13 @@ opening message.
    - Extract the flag in the format the platform expects (flag{...}, CTF{...},
      user.txt/root.txt contents, etc.).
    - Verify it looks like a valid flag before reporting.
-   - Blue team question-based labs: answer each question with its supporting
-     evidence (log line, timestamp, artifact) noted in `ctf-notes/findings.md`.
+   - Blue team question-based labs: build `ctf-notes/questions.md` from the
+     question list at session start (skeleton: `assets/questions-template.md`
+     in the ctf-ground-rules skill folder). Answer each question with its
+     supporting evidence (log line, timestamp, artifact) recorded there.
+     Give answers in the exact format the platform expects, copy-pasteable;
+     if the user did not state the format, infer the most common default for
+     that platform.
    - Multi-flag challenges: report each flag as soon as it lands, then
      continue. Never submit flags yourself — the user submits.
 
@@ -113,7 +120,9 @@ opening message.
   enumeration, exploitation) so the user is never left in the dark.
 - Keep `session.md` always current (scope, mode, findings so far, planned
   next step): it is the recovery point if the context is compacted or the
-  budget runs out.
+  budget runs out. If the session resumes after compaction or restart,
+  re-read `session.md`, `questions.md`, `findings.md`, and `loot.md` before
+  doing anything else.
 - Work within a budget. If the user defines one (time, attempts, tokens),
   respect it. Otherwise your budget is one model context window: when you have
   clearly used most of it without the flag, STOP and hand over findings, what
