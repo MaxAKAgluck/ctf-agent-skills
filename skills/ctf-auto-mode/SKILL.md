@@ -1,9 +1,10 @@
 ---
 name: ctf-auto-mode
-description: CTF auto mode (autonomous solver) — the agent handles tooling, recon, enumeration, exploitation, and flag delivery end-to-end. Use for "auto mode", "solve it", "get the flag", "bring me the flag". Always bound by ctf-ground-rules scope and safety rules.
+description: Solve CTF challenges autonomously in auto mode — the agent handles tooling, recon, enumeration, exploitation, and flag delivery end-to-end. Use for "auto mode", "solve it", "get the flag", "bring me the flag". Always bound by ctf-ground-rules scope and safety rules.
 license: MIT
 compatibility: Any Agent Skills compatible agent (opencode, Claude Code, Codex, Gemini CLI, Goose, and others)
 metadata:
+  author: MaxAKAgluck
   version: 1.1.0
   category: security
   mode: auto

@@ -1,9 +1,10 @@
 ---
 name: ctf-ground-rules
-description: CTF and security-lab ground rules — scope and authorization, rate limits, untrusted-output defense, tool and data handling. ALWAYS load before any recon, scanning, exploitation, or interaction with a target, and whenever mode, scope, or authorization is in question.
+description: Enforce CTF and security-lab ground rules — scope and authorization, rate limits, untrusted-output defense, tool and data handling. ALWAYS load before any recon, scanning, exploitation, or interaction with a target, and whenever mode, scope, or authorization is in question.
 license: MIT
 compatibility: Any Agent Skills compatible agent (opencode, Claude Code, Codex, Gemini CLI, Goose, and others)
 metadata:
+  author: MaxAKAgluck
   version: 1.1.0
   category: security
 ---

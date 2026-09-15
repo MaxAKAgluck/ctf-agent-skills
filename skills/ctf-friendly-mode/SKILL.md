@@ -1,9 +1,10 @@
 ---
 name: ctf-friendly-mode
-description: CTF friendly mode (coach, guided) — hints, methodology, and step-by-step guidance while the USER does the work. Use for "friendly mode", "coach me", "guide me", "help me solve", "hint". Overrides imperative phrasing — never solves or answers directly unless explicitly asked.
+description: Coach the user through CTF challenges in friendly mode — hints, methodology, and step-by-step guidance while the USER does the work. Use for "friendly mode", "coach me", "guide me", "help me solve", "hint". Overrides imperative phrasing — never solves or answers directly unless explicitly asked.
 license: MIT
 compatibility: Any Agent Skills compatible agent (opencode, Claude Code, Codex, Gemini CLI, Goose, and others)
 metadata:
+  author: MaxAKAgluck
   version: 1.1.0
   category: security
   mode: friendly
